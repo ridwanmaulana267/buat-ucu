@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buat Ucu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #0b1120;
+      --bg-2: #172038;
+      --bg-3: #2e2a72;
+      --card-bg: rgba(255, 255, 255, 0.07);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-subtle: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-soft: rgba(129, 140, 248, 0.18);
+      --accent-text: #c7d2fe;
+      --error-text: #fca5a5;
+      --success-text: #86efac;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.22), transparent 45%),
+                  radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.16), transparent 45%),
+                  linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 430px;
+    }
+
+    .progress-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .progress-step {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      transition: background 0.3s ease;
+    }
+
+    .progress-step.active {
+      background: #818cf8;
+      box-shadow: 0 0 12px rgba(129, 140, 248, 0.55);
+    }
+
+    .progress-step.done {
+      background: rgba(129, 140, 248, 0.55);
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 26px;
+      padding: 32px 24px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(165, 180, 252, 0.22);
+      color: var(--accent-text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.38;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.72;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 116px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 14px 16px;
+      color: var(--text-main);
+      font-size: 14px;
+      line-height: 1.55;
+      resize: vertical;
+      max-height: 220px;
+      margin-bottom: 8px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    textarea:focus {
+      border-color: #818cf8;
+      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2);
+    }
+
+    textarea::placeholder {
+      color: var(--text-subtle);
+    }
+
+    .input-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-subtle);
+      margin-bottom: 14px;
+      min-height: 18px;
+    }
+
+    .feedback {
+      font-size: 12.5px;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    .feedback.error {
+      color: var(--error-text);
+    }
+
+    .feedback.success {
+      color: var(--success-text);
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: none;
+      margin-top: 10px;
+      color: var(--text-muted);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text-main);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--text-subtle);
+      margin-top: 16px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in {
+        animation: none;
+      }
+      .btn,
+      .progress-step,
+      textarea {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrapper">
+    <div class="progress-bar" aria-label="Progres halaman">
+      <div class="progress-step active" id="prog-1"></div>
+      <div class="progress-step" id="prog-2"></div>
+      <div class="progress-step" id="prog-3"></div>
+      <div class="progress-step" id="prog-4"></div>
+    </div>
+
+    <!-- Slide 1 -->
+    <section class="card fade-in" id="step1" aria-live="polite">
+      <span class="badge">Project Kecil • Khusus Ucu</span>
+      <h1>Halo, Ucu 👋</h1>
+      <p>
+        Aku lagi nyoba bikin halaman web simpel, tapi isinya bukan tugas sekolah biasa.
+        Coba klik lanjut ya, bacanya santai aja.
+      </p>
+      <button type="button" class="btn" onclick="nextStep(2)">Lanjut Baca →</button>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="card hidden" id="step2" aria-live="polite">
+      <span class="badge">Jujur Dikit</span>
+      <h1>Aku suka sama kamu, Cu.</h1>
+      <p>
+        Nggak tahu sejak kapan, tapi ngobrol dan ada di dekat kamu tuh selalu bikin nyaman.
+        Karena aku orangnya agak gengsian kalau ngomong langsung, jadi aku taruh aja di sini.
+      </p>
+      <button type="button" class="btn" onclick="nextStep(3)">Terus? →</button>
+      <button type="button" class="btn btn-outline" onclick="nextStep(1)">← Kembali</button>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="card hidden" id="step3" aria-live="polite">
+      <span class="badge">Tanpa Tekanan</span>
+      <h1>Tenang, aku nggak nuntut apa-apa kok.</h1>
+      <p>
+        Aku juga belum kepikiran buat pacaran sekarang. Yang paling penting buat aku,
+        kita tetap bisa temenan baik dan nggak jadi canggung gara-gara ini.
+        Aku cuma pengen jujur aja biar lega.
+      </p>
+      <button type="button" class="btn" onclick="nextStep(4)">Tulis Pesan Buat Aku ✍️</button>
+      <button type="button" class="btn btn-outline" onclick="nextStep(1)">Baca Ulang</button>
+    </section>
+
+    <!-- Slide 4: Kolom Pesan dari Ucu -->
+    <section class="card hidden" id="step4" aria-live="polite">
+      <span class="badge">Kotak Balasan</span>
+      <h1>Ada yang mau kamu sampein, Cu?</h1>
+      <p>
+        Tulis apa aja yang ada di pikiranmu—singkat juga nggak apa-apa, biar aku tahu perasaanmu sekarang.
+      </p>
+      <textarea
+        id="pesanUcu"
+        maxlength="600"
+        placeholder="Ketik pesanmu di sini..."
+        oninput="updateCounter()"
+      ></textarea>
+      <div class="input-meta">
+        <span id="feedbackMsg" class="feedback"></span>
+        <span id="charCount">0 / 600</span>
+      </div>
+      <button type="button" class="btn" onclick="kirimPesan()">Kirim Pesan 🚀</button>
+      <button type="button" class="btn btn-outline" onclick="salinPesan()">Salin Teks Balasan</button>
+      <button type="button" class="btn btn-outline" onclick="nextStep(3)">← Kembali</button>
+      <div class="note">Pesan ini bakal langsung terkirim ke aku ✨</div>
+    </section>
+  </main>
+
+  <script>
+    const totalSteps = 4;
+
+    function updateProgress(activeStep) {
+      for (let i = 1; i <= totalSteps; i++) {
+        const bar = document.getElementById('prog-' + i);
+        bar.classList.remove('active', 'done');
+        if (i < activeStep) {
+          bar.classList.add('done');
+        } else if (i === activeStep) {
+          bar.classList.add('active');
+        }
+      }
+    }
+
+    function nextStep(step) {
+      document.querySelectorAll('.card').forEach(el => {
+        el.classList.add('hidden');
+        el.classList.remove('fade-in');
+      });
+      const target = document.getElementById('step' + step);
+      target.classList.remove('hidden');
+      target.classList.add('fade-in');
+      updateProgress(step);
+    }
+
+    function setFeedback(message, type = '') {
+      const el = document.getElementById('feedbackMsg');
+      el.textContent = message;
+      el.className = 'feedback' + (type ? ' ' + type : '');
+    }
+
+    function updateCounter() {
+      const textarea = document.getElementById('pesanUcu');
+      document.getElementById('charCount').textContent = `${textarea.value.length} / ${textarea.maxLength}`;
+      if (textarea.value.trim()) {
+        setFeedback('');
+      }
+    }
+
+    function formatBalasan(isiPesan) {
+      return `Halo, ini balasan dari web buat kamu:\n\n"${isiPesan}"`;
+    }
+
+    function kirimPesan() {
+      const isiPesan = document.getElementById('pesanUcu').value.trim();
+      if (!isiPesan) {
+        setFeedback('Tulis pesan singkat dulu ya, Cu 🙂', 'error');
+        document.getElementById('pesanUcu').focus();
+        return;
+      }
+
+      const nomorWa = '6281313088100';
+      const teksFormat = encodeURIComponent(formatBalasan(isiPesan));
+      setFeedback('Membuka WhatsApp...', 'success');
+      window.open(`https://wa.me/${nomorWa}?text=${teksFormat}`, '_blank', 'noopener,noreferrer');
+    }
+
+    async function salinPesan() {
+      const isiPesan = document.getElementById('pesanUcu').value.trim();
+      if (!isiPesan) {
+        setFeedback('Tulis pesan dulu sebelum disalin ya, Cu.', 'error');
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(formatBalasan(isiPesan));
+        setFeedback('Teks balasan berhasil disalin ke clipboard.', 'success');
+      } catch {
+        setFeedback('Tidak bisa menyalin otomatis di perangkat ini.', 'error');
+      }
+    }
+  </script>
+</body>
+</html>
