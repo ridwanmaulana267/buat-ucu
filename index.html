@@ -6,23 +6,22 @@
   <title>Buat Ucu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --bg-1: #0b1120;
-      --bg-2: #172038;
-      --bg-3: #2e2a72;
-      --card-bg: rgba(255, 255, 255, 0.07);
-      --card-border: rgba(255, 255, 255, 0.14);
-      --text-main: #f8fafc;
-      --text-muted: #cbd5e1;
-      --text-subtle: #94a3b8;
-      --accent: #6366f1;
-      --accent-hover: #4f46e5;
-      --accent-soft: rgba(129, 140, 248, 0.18);
-      --accent-text: #c7d2fe;
-      --error-text: #fca5a5;
-      --success-text: #86efac;
+      --bg-midnight: #04091a;
+      --bg-deep: #071330;
+      --bg-royal: #0d2b6b;
+      --blue-sky: #38bdf8;
+      --blue-cyan: #22d3ee;
+      --blue-primary: #2563eb;
+      --blue-glow: rgba(56, 189, 248, 0.45);
+      --glass-bg: rgba(10, 22, 52, 0.56);
+      --glass-border: rgba(125, 211, 252, 0.22);
+      --text-main: #f0f9ff;
+      --text-muted: #bae6fd;
+      --text-subtle: #7dd3fc;
     }
 
     * {
@@ -34,113 +33,276 @@
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.22), transparent 45%),
-                  radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.16), transparent 45%),
-                  linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+      background: linear-gradient(145deg, var(--bg-midnight) 0%, var(--bg-deep) 48%, #0a1f4a 100%);
       color: var(--text-main);
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 20px;
       overflow-x: hidden;
+      position: relative;
     }
 
+    /* Animated Aurora & Floating Light Orbs */
+    .bg-scene {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.48;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 42vw;
+      height: 42vw;
+      max-width: 460px;
+      max-height: 460px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.85), rgba(14, 165, 233, 0.15) 70%);
+      top: -10%;
+      left: -8%;
+      animation-duration: 20s;
+    }
+
+    .orb-2 {
+      width: 38vw;
+      height: 38vw;
+      max-width: 400px;
+      max-height: 400px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.65), rgba(34, 211, 238, 0.1) 70%);
+      bottom: -12%;
+      right: -6%;
+      animation-duration: 24s;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 30vw;
+      height: 30vw;
+      max-width: 320px;
+      max-height: 320px;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.45), transparent 72%);
+      top: 40%;
+      left: 55%;
+      animation-duration: 16s;
+      animation-delay: -8s;
+    }
+
+    /* Subtle floating blue particles */
+    .particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -20px;
+      background: radial-gradient(circle, rgba(186, 230, 253, 0.85), rgba(56, 189, 248, 0));
+      border-radius: 50%;
+      animation: rise linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatOrb {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+      50% {
+        transform: translate(35px, 28px) scale(1.08);
+      }
+      100% {
+        transform: translate(-25px, -18px) scale(0.95);
+      }
+    }
+
+    @keyframes rise {
+      0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.65;
+      }
+      85% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translateY(-110vh) translateX(24px);
+        opacity: 0;
+      }
+    }
+
+    /* Main Container */
     .wrapper {
+      position: relative;
+      z-index: 1;
       width: 100%;
-      max-width: 430px;
+      max-width: 440px;
     }
 
+    /* Glowing Progress Bar */
     .progress-bar {
       display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      padding: 0 4px;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding: 0 6px;
     }
 
     .progress-step {
       flex: 1;
-      height: 5px;
+      height: 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(186, 230, 253, 0.16);
+      position: relative;
       overflow: hidden;
-      transition: background 0.3s ease;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-step::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #2563eb, #38bdf8, #67e8f9);
+      border-radius: 999px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-step.done::after {
+      transform: scaleX(1);
+      opacity: 0.65;
     }
 
     .progress-step.active {
-      background: #818cf8;
-      box-shadow: 0 0 12px rgba(129, 140, 248, 0.55);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.65), 0 0 4px rgba(103, 232, 249, 0.9);
     }
 
-    .progress-step.done {
-      background: rgba(129, 140, 248, 0.55);
+    .progress-step.active::after {
+      transform: scaleX(1);
     }
 
+    /* Glassmorphism Card */
     .card {
-      background: var(--card-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--card-border);
-      border-radius: 26px;
-      padding: 32px 24px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 36px 28px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      box-shadow:
+        0 25px 65px rgba(2, 8, 28, 0.62),
+        0 0 40px rgba(37, 99, 235, 0.16),
+        inset 0 1px 0 rgba(224, 242, 254, 0.22);
+      position: relative;
+      overflow: hidden;
     }
 
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.7), transparent);
+    }
+
+    /* Badge */
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(165, 180, 252, 0.22);
-      color: var(--accent-text);
+      gap: 7px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(37, 99, 235, 0.22));
+      border: 1px solid rgba(125, 211, 252, 0.34);
+      color: #bae6fd;
       font-size: 12px;
       font-weight: 600;
-      padding: 6px 14px;
+      padding: 7px 15px;
       border-radius: 999px;
-      margin-bottom: 18px;
-      letter-spacing: 0.4px;
+      margin-bottom: 20px;
+      letter-spacing: 0.45px;
+      box-shadow: 0 4px 16px rgba(14, 165, 233, 0.15);
     }
 
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.55;
+        transform: scale(0.8);
+      }
+    }
+
+    /* Typography */
     h1 {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 700;
       margin-bottom: 14px;
       line-height: 1.38;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
+      background: linear-gradient(180deg, #ffffff 0%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     p {
       font-size: 15px;
-      line-height: 1.72;
-      color: var(--text-muted);
-      margin-bottom: 24px;
+      line-height: 1.75;
+      color: #cbd5e1;
+      margin-bottom: 26px;
+      font-weight: 400;
     }
 
+    /* Textarea */
     textarea {
       width: 100%;
-      min-height: 116px;
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 16px;
-      padding: 14px 16px;
-      color: var(--text-main);
-      font-size: 14px;
-      line-height: 1.55;
+      min-height: 124px;
+      background: rgba(5, 13, 34, 0.68);
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      border-radius: 18px;
+      padding: 15px 17px;
+      color: #f0f9ff;
+      font-size: 14.5px;
+      line-height: 1.6;
       resize: vertical;
-      max-height: 220px;
-      margin-bottom: 8px;
+      max-height: 230px;
+      margin-bottom: 10px;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
     }
 
     textarea:focus {
-      border-color: #818cf8;
-      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2);
+      border-color: #38bdf8;
+      background: rgba(7, 19, 48, 0.85);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18), 0 0 20px rgba(14, 165, 233, 0.16);
     }
 
     textarea::placeholder {
-      color: var(--text-subtle);
+      color: #64748b;
     }
 
     .input-meta {
@@ -148,9 +310,10 @@
       justify-content: space-between;
       align-items: center;
       font-size: 12px;
-      color: var(--text-subtle);
-      margin-bottom: 14px;
-      min-height: 18px;
+      color: #7dd3fc;
+      margin-bottom: 18px;
+      min-height: 20px;
+      padding: 0 2px;
     }
 
     .feedback {
@@ -160,88 +323,135 @@
     }
 
     .feedback.error {
-      color: var(--error-text);
+      color: #fca5a5;
     }
 
     .feedback.success {
-      color: var(--success-text);
+      color: #67e8f9;
     }
 
+    /* Interactive Buttons */
     .btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 13px 24px;
-      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+      color: #ffffff;
+      border: 1px solid rgba(186, 230, 253, 0.25);
+      padding: 14px 24px;
+      border-radius: 16px;
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.2s ease;
       width: 100%;
-      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+      box-shadow: 0 10px 26px rgba(14, 165, 233, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      transition: left 0.55s ease;
     }
 
     .btn:hover {
-      background: var(--accent-hover);
-      transform: translateY(-2px);
+      transform: translateY(-2.5px);
+      box-shadow: 0 14px 32px rgba(56, 189, 248, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      filter: brightness(1.06);
+    }
+
+    .btn:hover::before {
+      left: 100%;
     }
 
     .btn:active {
-      transform: translateY(0);
+      transform: translateY(0) scale(0.985);
     }
 
     .btn-outline {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(186, 230, 253, 0.05);
+      border: 1px solid rgba(125, 211, 252, 0.26);
       box-shadow: none;
-      margin-top: 10px;
-      color: var(--text-muted);
+      margin-top: 11px;
+      color: #bae6fd;
     }
 
     .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.09);
-      color: var(--text-main);
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(125, 211, 252, 0.5);
+      color: #f0f9ff;
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.16);
     }
 
+    /* Slide Transitions */
     .hidden {
       display: none;
     }
 
     .fade-in {
-      animation: fadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: slideFadeIn 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    @keyframes fadeIn {
+    @keyframes slideFadeIn {
       from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(18px) scale(0.98);
+        filter: blur(4px);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
+        filter: blur(0);
       }
     }
 
     .note {
-      font-size: 12px;
-      color: var(--text-subtle);
-      margin-top: 16px;
+      font-size: 12.5px;
+      color: #7dd3fc;
+      opacity: 0.85;
+      margin-top: 18px;
+      letter-spacing: 0.2px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 480px) {
+      .card {
+        padding: 30px 20px;
+        border-radius: 24px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      p {
+        font-size: 14.5px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .fade-in {
+      .orb, .particle, .badge-dot, .fade-in {
         animation: none;
       }
-      .btn,
-      .progress-step,
-      textarea {
+      .btn, .progress-step, .progress-step::after, textarea {
         transition: none;
       }
     }
   </style>
 </head>
 <body>
+  <!-- Animated Blue Aurora & Orbs Background -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
   <main class="wrapper">
+    <!-- Glowing Progress Bar -->
     <div class="progress-bar" aria-label="Progres halaman">
       <div class="progress-step active" id="prog-1"></div>
       <div class="progress-step" id="prog-2"></div>
@@ -251,7 +461,7 @@
 
     <!-- Slide 1 -->
     <section class="card fade-in" id="step1" aria-live="polite">
-      <span class="badge">Project Kecil • Khusus Ucu</span>
+      <span class="badge"><span class="badge-dot"></span> Project Kecil • Khusus Ucu</span>
       <h1>Halo, Ucu 👋</h1>
       <p>
         Aku lagi nyoba bikin halaman web simpel, tapi isinya bukan tugas sekolah biasa.
@@ -262,7 +472,7 @@
 
     <!-- Slide 2 -->
     <section class="card hidden" id="step2" aria-live="polite">
-      <span class="badge">Jujur Dikit</span>
+      <span class="badge"><span class="badge-dot"></span> Jujur Dikit</span>
       <h1>Aku suka sama kamu, Cu.</h1>
       <p>
         Nggak tahu sejak kapan, tapi ngobrol dan ada di dekat kamu tuh selalu bikin nyaman.
@@ -274,7 +484,7 @@
 
     <!-- Slide 3 -->
     <section class="card hidden" id="step3" aria-live="polite">
-      <span class="badge">Tanpa Tekanan</span>
+      <span class="badge"><span class="badge-dot"></span> Tanpa Tekanan</span>
       <h1>Tenang, aku nggak nuntut apa-apa kok.</h1>
       <p>
         Aku juga belum kepikiran buat pacaran sekarang. Yang paling penting buat aku,
@@ -287,7 +497,7 @@
 
     <!-- Slide 4: Kolom Pesan dari Ucu -->
     <section class="card hidden" id="step4" aria-live="polite">
-      <span class="badge">Kotak Balasan</span>
+      <span class="badge"><span class="badge-dot"></span> Kotak Balasan</span>
       <h1>Ada yang mau kamu sampein, Cu?</h1>
       <p>
         Tulis apa aja yang ada di pikiranmu—singkat juga nggak apa-apa, biar aku tahu perasaanmu sekarang.
@@ -312,6 +522,23 @@
   <script>
     const totalSteps = 4;
 
+    // Generate subtle floating blue light particles
+    function initParticles() {
+      const container = document.getElementById('particles');
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'particle';
+        const size = Math.random() * 6 + 3;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.animationDuration = `${Math.random() * 14 + 12}s`;
+        dot.style.animationDelay = `${Math.random() * 12}s`;
+        container.appendChild(dot);
+      }
+    }
+
     function updateProgress(activeStep) {
       for (let i = 1; i <= totalSteps; i++) {
         const bar = document.getElementById('prog-' + i);
@@ -331,6 +558,8 @@
       });
       const target = document.getElementById('step' + step);
       target.classList.remove('hidden');
+      // Force reflow so the animation replays smoothly every time
+      void target.offsetWidth;
       target.classList.add('fade-in');
       updateProgress(step);
     }
@@ -367,20 +596,41 @@
       window.open(`https://wa.me/${nomorWa}?text=${teksFormat}`, '_blank', 'noopener,noreferrer');
     }
 
-    async function salinPesan() {
+    function salinPesan() {
       const isiPesan = document.getElementById('pesanUcu').value.trim();
       if (!isiPesan) {
         setFeedback('Tulis pesan dulu sebelum disalin ya, Cu.', 'error');
         return;
       }
 
+      const teks = formatBalasan(isiPesan);
+
+      // Use execCommand('copy') for reliable clipboard support across browsers & iframes
+      const tempInput = document.createElement('textarea');
+      tempInput.value = teks;
+      tempInput.setAttribute('readonly', '');
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+
       try {
-        await navigator.clipboard.writeText(formatBalasan(isiPesan));
-        setFeedback('Teks balasan berhasil disalin ke clipboard.', 'success');
-      } catch {
+        const successful = document.execCommand('copy');
+        if (successful) {
+          setFeedback('Teks balasan berhasil disalin ke clipboard.', 'success');
+        } else {
+          setFeedback('Tidak bisa menyalin otomatis di perangkat ini.', 'error');
+        }
+      } catch (err) {
         setFeedback('Tidak bisa menyalin otomatis di perangkat ini.', 'error');
+      } finally {
+        document.body.removeChild(tempInput);
       }
     }
+
+    window.onload = function () {
+      initParticles();
+    };
   </script>
 </body>
 </html>
